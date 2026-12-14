@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>File Organizer Agent: tidy a messy folder, safely</title>
+  <meta name="description" content="A local web app that flattens a folder like Downloads and sorts every file into sensible sub-folders with an AI agent. Files are never deleted, and Revert undoes everything.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <!-- Vercel Web Analytics (no cookies; enable Analytics in the Vercel project) -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28"> File Organizer Agent</a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#safety">Safety</a>
+      <a href="#setup">Setup</a>
+      <a class="btn small" href="https://github.com/dhavans1/file-organizer-agent">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Local web app · macOS, Windows, Linux</p>
+        <h1>Tidy a messy folder in one click. Nothing gets deleted.</h1>
+        <p class="lead">File Organizer Agent flattens a folder (your <code>Downloads</code> by default), then an AI agent reads each file and sorts everything into sensible sub-folders. Every step streams live, and <strong>Revert</strong> puts it all back exactly as it was.</p>
+        <div class="cta">
+          <a class="btn primary" href="#setup">Run it on your computer</a>
+          <a class="btn" href="https://github.com/dhavans1/file-organizer-agent">View the code</a>
+        </div>
+        <p class="note">It runs on your own machine at <code>localhost</code>, so your files never leave it. This page is only the introduction.</p>
+      </div>
+      <figure class="shot">
+        <img src="/screenshot.png" alt="The app after a run: five completed steps, a live activity feed of file moves, and a summary of 11 items organized into 6 folders." width="1280" height="1094">
+        <figcaption>A finished run (from the test suite, with a scripted model).</figcaption>
+      </figure>
+    </section>
+
+    <section id="how">
+      <h2>How it works</h2>
+      <p class="section-lead">Click <strong>Organize</strong> and the agent works through these steps. You watch each one, and every tool call, in the live activity feed.</p>
+      <ol class="steps">
+        <li><span>1</span><div><h3>Read the folder</h3><p>Lists everything in it, recursively.</p></div></li>
+        <li><span>2</span><div><h3>Save a snapshot</h3><p>The app writes the full structure to a text file before anything is allowed to change.</p></div></li>
+        <li><span>3</span><div><h3>Flatten</h3><p>Moves every file up to the top level. Name clashes get <code>(2)</code> style names; nothing is overwritten.</p></div></li>
+        <li><span>4</span><div><h3>Remove empty sub-folders</h3><p>Only folders that are now empty. A folder with anything in it can't be removed.</p></div></li>
+        <li><span>5</span><div><h3>Find confidential files</h3><p>The app checks every file itself, locally, without the model.</p></div></li>
+        <li><span>6</span><div><h3>Analyze and organize</h3><p>The agent creates category folders and moves each file into one. The app checks that nothing is left behind.</p></div></li>
+      </ol>
+      <div class="revert">
+        <h3>Changed your mind? Revert.</h3>
+        <p>Revert reads the snapshot and moves every file back to its original path, even if the agent renamed it, recreates the original sub-folders and removes only the folders the agent made. It doesn't call the model, and it still works after a restart.</p>
+      </div>
+    </section>
+
+    <section id="safety">
+      <h2>Built with guardrails</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Files are never deleted</h3>
+          <p>The agent has no delete tool and no shell. Three separate layers block deletes: a harness hook that checks every tool call, tools that can only move, create and remove empty folders, and a process-wide tripwire that stops any delete or overwrite inside the folder.</p>
+        </article>
+        <article class="card">
+          <h3>Confidential files stay private</h3>
+          <p><code>.env</code> files and files named like <code>api</code> or <code>secret</code> are never read. API keys and personal details (SSNs, card and account numbers, emails, phone numbers) are redacted before the model sees anything. Every such file goes into a <code>Confidential</code> folder, and each of those moves waits for your OK.</p>
+        </article>
+        <article class="card">
+          <h3>You approve the changes</h3>
+          <p>Tick <strong>Ask me to approve each change</strong> and every folder creation and file move shows a card with <em>Allow</em>, <em>Allow all this run</em> or <em>Deny</em>. <strong>Stop</strong> cancels the run at any time.</p>
+        </article>
+        <article class="card">
+          <h3>It remembers your folder names</h3>
+          <p>When there's a real choice, like "Images", "Photos" or "Pictures", the agent asks you once with 2-3 options. Your pick is saved to its memory and used automatically next time.</p>
+        </article>
+        <article class="card">
+          <h3>Mac and Windows</h3>
+          <p>Runs on macOS, Windows and Linux (x64 and arm64). <strong>Browse…</strong> opens your system's own folder picker, and moves are safe on NTFS, APFS and FAT/exFAT drives. Windows support is new: tested so far on macOS and Linux.</p>
+        </article>
+        <article class="card">
+          <h3>Handles the odd cases</h3>
+          <p>App bundles move as one unit, downloads still in progress are left alone, <code>.DS_Store</code> and <code>Thumbs.db</code> are set aside (never deleted), and system or home folders are refused.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="setup">
+      <h2>Set it up</h2>
+      <p class="section-lead">You need <a href="https://nodejs.org/">Node.js</a> 20.12 or newer and an Anthropic API key (or an OpenAI key, or a local model such as Ollama).</p>
+      <ol class="setup">
+        <li>
+          <p>Get the code and install it:</p>
+          <pre><code>git clone https://github.com/dhavans1/file-organizer-agent.git
+cd file-organizer-agent
+npm install</code></pre>
+        </li>
+        <li>
+          <p>Add your API key. Copy the template, then set <code>ANTHROPIC_API_KEY</code> in <code>.env</code>:</p>
+          <pre><code>cp .env.example .env     # Windows: copy .env.example .env</code></pre>
+          <pre><code>ANTHROPIC_API_KEY=your-key-here</code></pre>
+        </li>
+        <li>
+          <p>Start the app:</p>
+          <pre><code>npm start</code></pre>
+        </li>
+        <li>
+          <p>Open <code>http://localhost:4317</code>, choose a folder and click <strong>Organize</strong>.</p>
+        </li>
+      </ol>
+      <p class="note">Tip: try it on a copy of a folder first. The server only listens on <code>127.0.0.1</code>. Other settings (model, provider, default folder, port) are in the <a href="https://github.com/dhavans1/file-organizer-agent#run-it">README</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>File Organizer Agent is open source, built on the <a href="https://www.npmjs.com/package/@openworkerai/harness-sdk">OpenWorker Harness SDK</a>. <a href="https://github.com/dhavans1/file-organizer-agent">Source on GitHub</a>.</p>
+  </footer>
+</body>
+</html>
