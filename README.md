@@ -270,6 +270,7 @@ lib/confidential.mjs  Confidential-file rules: withhold, redact, classify
 lib/folder-picker.mjs Browse button: native folder dialog per OS
 lib/scan.mjs          Folder walk and item rules (bundles, metadata, partial downloads)
 public/               The web page
+site/                 Static landing page for Vercel (not the app; see below)
 test/                 Unit tests, fake model, fixture builder, end-to-end script
 ```
 
@@ -280,3 +281,10 @@ test/                 Unit tests, fake model, fixture builder, end-to-end script
 - Moves stay on one disk. Organizing a folder that spans mount points is not supported.
 - `read_file` previews text files and identifies common binary types; it does not OCR images or
   extract PDF text, so the agent relies mostly on names, extensions and types for those.
+
+## Landing page
+
+`site/` is a static introduction page (plain HTML and CSS, no build step) with Vercel Web
+Analytics. The app itself can't run on Vercel because it works on local folders. To deploy:
+import this repository in Vercel, set **Root Directory** to `site`, leave the framework as
+"Other", then turn on **Analytics** in the project. It needs no environment variables or keys.
