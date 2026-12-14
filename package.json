@@ -1,0 +1,20 @@
+{
+  "name": "file-organizer-agent",
+  "version": "0.1.0",
+  "description": "Local web app: an OpenWorker harness agent that flattens and organizes a folder, with a snapshot-based Revert and a hard no-delete guardrail.",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "test": "node --test test/guardrails.test.mjs test/folder-picker.test.mjs test/portable.test.mjs",
+    "test:e2e": "bash test/e2e.sh"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@openworkerai/harness-sdk": "0.1.0-beta.6"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  }
+}

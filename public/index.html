@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>File Organizer Agent</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>File Organizer Agent</h1>
+      <p class="sub">Flattens a folder, then sorts every file into sensible sub-folders. Files are never deleted.</p>
+    </div>
+    <span id="model" class="badge">…</span>
+  </header>
+
+  <main>
+    <section class="card controls">
+      <label for="directory">Folder to organize</label>
+      <div class="row">
+        <input id="directory" type="text" spellcheck="false" autocomplete="off">
+        <button id="browse" class="secondary" title="Pick a folder with your system's folder dialog">Browse…</button>
+        <button id="organize" class="primary">Organize</button>
+        <button id="stop" class="ghost" hidden>Stop</button>
+        <button id="revert" class="secondary" disabled title="Available after a run has saved a snapshot">Revert</button>
+      </div>
+      <label class="check"><input id="approveChanges" type="checkbox"> Ask me to approve each change (create folder, remove folder, move file)</label>
+      <p id="notice" class="notice" hidden></p>
+      <p id="snapshotInfo" class="muted small" hidden></p>
+    </section>
+
+    <section class="grid">
+      <aside class="card">
+        <h2>Steps</h2>
+        <ol id="steps" class="steps"></ol>
+        <div id="summary" class="summary" hidden></div>
+      </aside>
+      <section class="card">
+        <div class="feed-head">
+          <h2>Live activity</h2>
+          <span id="counter" class="muted small"></span>
+        </div>
+        <div id="feed" class="feed" aria-live="polite">
+          <p class="muted empty">Choose a folder and click Organize. Every step and tool call the agent makes will appear here.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

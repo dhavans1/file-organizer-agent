@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Secrets: never commit real keys (.env.example is the template)
+.env
+.env.*
+!.env.example
+
+# Local leftovers
+.archive/
+*.log
+.DS_Store
+Thumbs.db
